@@ -1,5 +1,7 @@
 # Fenrir
 
+[English](README.en.md) · [라이브러리 관리 센터](docs/Fenrir-Guide.ko.md)
+
 Fenrir는 KiCad 11 기반 회로도·PCB 설계 도구입니다. 실시간 공동 편집, 부품 검색과 AI 설계 도구를 지원합니다.
 
 ## Windows x64 설치
