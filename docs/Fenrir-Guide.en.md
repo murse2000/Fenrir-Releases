@@ -1,6 +1,6 @@
-# Fenrir 0.1.313 · AI schematic design and PCB placement
+# Fenrir 0.1.314 · AI schematic design and PCB placement
 
-Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.313/Fenrir-Windows-x64.msi).
+Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.314/Fenrir-Windows-x64.msi).
 
 When reconnecting, Fenrir recognizes references reused after a deletion or an undone addition. If replay stops, check the event number and any displayed reference. Resolve actual duplicate references before reconnecting.
 
@@ -11,6 +11,24 @@ The personal server starts with the project manager. Projects containing both sc
 Open **Preferences → AI 연결 설정** (AI connection settings) to sign in and select a model and reasoning level for each service. ChatGPT uses the model list cached by Codex. If only the default is available, sign in and refresh the model list in Codex before reopening settings. DeepSeek uses OpenCode Go. Availability depends on the client and account.
 
 Choose the service in AI Design Chat and send your request. The chat shows the current task and elapsed time. Batch routing progress excludes the connection currently being processed. Placement progress includes skipped parts.
+
+## Built-in AI design guidance
+
+Every AI design request includes guidance on schematic readability, pin mapping, power and startup conditions, board constraints, return paths, differential pairs, ESD, isolation and verification. Open **Rules and skills → Preview** to read it alongside project instructions. Component requirements and project constraints take precedence over general conventions.
+
+For single-layer automatic routing, Fenrir checks a 45-degree chamfer before each eligible right-angle candidate. The original candidate remains available if the chamfer fails. Existing tracks and specified coordinates stay intact. Other guidance informs the AI's review. Verify connectivity, ERC and DRC separately and test EMC on the physical product.
+
+### Automatic PCB placement
+
+The built-in workflow groups parts by connectivity and function, preserves mechanical constraints and reserves escape paths. Ask for proposals only to review alternatives before moving parts. When choosing positions for you, the AI can compare eligible combinations by estimated connection length for affected unrouted outer-layer pad pairs. Input order breaks ties. Estimates exclude obstacles and vias. The guidance calls for individual read-only route checks after placement. These checks do not establish that every route fits simultaneously.
+
+## Project window and cover sheet
+
+Expand **협업 관리** for server status, session controls, team windows, and saved-design comparison. Monitor selection and swapping are under **View**. The window layout option is under **Preferences**.
+
+When AI first adds a component to a single blank schematic, Fenrir creates a specification table, a layout sketch, and a sheet index on page 1. The circuit moves to page 2. For existing designs, select **AI 설계 대화 → 설계 도우미 → 첫 페이지에 설계 개요와 목차 추가** and send the draft. Page 0 preserves existing page numbers.
+
+The cover captures the design at creation time. The sketch shows simplified component outlines, pins, and wires. Review the AI summary and save the schematic if edits are pending. Fenrir preserves any existing `-cover.kicad_sch` file.
 
 ## Design tasks
 
