@@ -1,12 +1,12 @@
-# Fenrir 0.1.314 · AI schematic design and PCB placement
+# Fenrir 0.1.316 · Review AI edits and verify schematic and PCB designs
 
-Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.314/Fenrir-Windows-x64.msi).
+Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.316/Fenrir-Windows-x64.msi).
 
 When reconnecting, Fenrir recognizes references reused after a deletion or an undone addition. If replay stops, check the event number and any displayed reference. Resolve actual duplicate references before reconnecting.
 
 ## Startup and AI settings
 
-The personal server starts with the project manager. Projects containing both schematic and PCB files automatically join both editors in personal mode. Team access controls still apply. If a connection is pending, the chat waits up to 60 seconds before leaving the unsent draft in the composer.
+The personal server starts with the project manager. Projects containing both schematic and PCB files automatically join both editors in personal mode. Team access controls still apply. If synchronization takes more than 60 seconds before sending a request, Fenrir retries the connection once. After another 60 seconds the draft stays in the composer. Fenrir never automatically resends a submitted request.
 
 Open **Preferences → AI 연결 설정** (AI connection settings) to sign in and select a model and reasoning level for each service. ChatGPT uses the model list cached by Codex. If only the default is available, sign in and refresh the model list in Codex before reopening settings. DeepSeek uses OpenCode Go. Availability depends on the client and account.
 
@@ -28,7 +28,7 @@ Expand **협업 관리** for server status, session controls, team windows, and 
 
 When AI first adds a component to a single blank schematic, Fenrir creates a specification table, a layout sketch, and a sheet index on page 1. The circuit moves to page 2. For existing designs, select **AI 설계 대화 → 설계 도우미 → 첫 페이지에 설계 개요와 목차 추가** and send the draft. Page 0 preserves existing page numbers.
 
-The cover captures the design at creation time. The sketch shows simplified component outlines, pins, and wires. Review the AI summary and save the schematic if edits are pending. Fenrir preserves any existing `-cover.kicad_sch` file.
+When you save the schematic, Fenrir refreshes the sketch and index on an unmodified Fenrir cover while preserving its description. It leaves manually edited or unrecognized covers intact. The sketch shows simplified component outlines, pins and wires. Review the AI summary.
 
 ## Design tasks
 
@@ -37,6 +37,26 @@ Open **설계 관리** in AI Design Chat. Enter the goal on the first line and o
 After an interruption, reopen the same project and select **단계 → 현재 단계 이어서 작성**. The draft includes the last tool status and up to 16 recent routing request IDs per editor. It asks the AI to check live documents and server history first. Reattach any required image.
 
 Windows encrypts this record for your account. Save your design files separately. With no active plan, an ordinary request creates a temporary record that clears after a normal response. Starting a new chat or switching models preserves the plan. **복구 기록 지우기** removes the record without modifying the design.
+
+## Continue a manually drawn circuit
+
+Save the schematic and PCB and describe the remaining work in AI Design Chat. The assistant is instructed to inspect the current design even with no chat history. For example, ask it to preserve existing USB wiring and review unconnected supply pins.
+
+In a personal project, synchronization can record a rerouted wire and local labels moved with it as one edit when the path retains an original segment ID and both endpoints. Review disconnected or ambiguous paths manually. Team projects keep strict history matching.
+
+## Review and undo AI edits
+
+In a personal project, open both editors and enable review under **설계 도우미 → AI 변경 검토와 잠금**. The default review options protect existing components and wires at handoff and items you edit between reviews. You can also limit edits to selected components and their connections. Settings apply to the current window.
+
+Check the location sketch and select the rows to apply in a batch. Inspect the actual paths after automatic routing. Cancelling or waiting two minutes without approval skips the pending request. Earlier approvals remain in effect.
+
+Open **설계 도우미 → 저장본 분석 및 최적화 → AI 작업 전후 도면과 검사 결과** to compare overlaid drawings and review new ERC and DRC findings. Save your own edits, then choose **AI 변경만 되돌리기 · 현재 저장본 기준**. Fenrir reverts recorded items in a separate copy only if they still match the post-request state. It preserves later edits and the original project.
+
+## Analyze a saved design
+
+Open **설계 도우미 → 저장본 분석 및 최적화** to review quality, supply connections, EMC indicators and manufacturing warnings. Electrical limits use supplied component fields. Verify EMC by measurement. Schematic block and text alignment, PCB placement comparisons by function and routing trials run on independent copies. Check connectivity and mechanical clearance before adopting a candidate. You can compare projects, restore a previous version as a copy, or export selected patterns from an approved project as Markdown for manual skill import.
+
+**설계 조건·데이터시트·부품 후보 편집** stores design inputs in `<project>.fenrir.json` beside the project. PDF text extraction requires `pdftotext` on PATH. Use a STM32CubeMX `.ioc` file to compare pin assignments and a standalone `.cir` file for ngspice analysis. Live DigiKey prices require API credentials.
 
 ## Recover a saved design after a history mismatch
 
