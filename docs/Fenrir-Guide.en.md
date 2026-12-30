@@ -1,6 +1,14 @@
-# Fenrir 0.1.309 · Library Manager
+# Fenrir 0.1.310 · PCB placement and Library Manager
 
-Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.309/Fenrir-Windows-x64.msi). This release includes the Korean translation and automatic creation of missing default library tables introduced in the 0.1.308 internal build.
+Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.310/Fenrir-Windows-x64.msi).
+
+## Interactive PCB placement
+
+Select footprints in the PCB editor. In AI chat, open the design assistant, choose **PCB 자동 배치 · 한 개씩** and send the request. Watch each move on the canvas. Fenrir searches near each target in order, with up to 32 footprints per batch.
+
+Adjust positions while paused. Send **PCB 자동 배치 계속** to continue with the remaining footprints. Fenrir skips footprints whose coordinates have changed. To pause after each move again, ask the assistant to resume one footprint at a time.
+
+During continuous placement, press Esc on the PCB canvas during a move preview and wait for confirmation before editing. Completed moves remain in place. Restarting the server or starting a new batch clears the pending queue. Existing tracks stay in place, so check connectivity and run DRC after placement.
 
 ## Check the installation
 
