@@ -1,6 +1,26 @@
-# Fenrir 0.1.310 · PCB placement and Library Manager
+# Fenrir 0.1.311 · AI schematic design and PCB placement
 
-Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.310/Fenrir-Windows-x64.msi).
+Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.311/Fenrir-Windows-x64.msi).
+
+## Startup and AI settings
+
+The personal server starts with the project manager. Projects containing both schematic and PCB files automatically join both editors in personal mode. Team access controls still apply. If a connection is pending, the chat waits up to 60 seconds before leaving the unsent draft in the composer.
+
+Open **Preferences → AI 연결 설정** (AI connection settings) to sign in and select a model and reasoning level for each service. ChatGPT uses the model list cached by Codex. If only the default is available, sign in and refresh the model list in Codex before reopening settings. DeepSeek uses OpenCode Go. Availability depends on the client and account.
+
+Choose the service in AI Design Chat and send your request. The chat shows the current task and elapsed time. Batch routing progress excludes the connection currently being processed. Placement progress includes skipped parts.
+
+## Continue schematic design
+
+Finish manual wiring and wait for synchronization. In AI Design Chat, open the design assistant, choose **회로 설계 계속** (Continue schematic design) and send the draft. It asks the AI to check current connections and previous actions before continuing unfinished connections.
+
+Ask for direct wires between nearby pins. For signals between blocks, the AI can add a 5.08 mm lead with a label at its end. Adjust the layout if there is insufficient clearance. Existing drawings are not automatically reformatted.
+
+Ask the AI to delete all ordinary wires on the current sheet and report how many remain. Locked and grouped wires, components, buses, labels, junctions and the PCB are preserved. Deleting components alone leaves wires in place. Save a copy before editing and check the nets and ERC afterwards.
+
+## Installation and updates
+
+Stop personal servers started by older versions manually. Teams should back up collaboration history and settings, then upgrade the central server, bridges and editors together. The new progress window appears when this version's updater runs a subsequent update.
 
 ## Interactive PCB placement
 
