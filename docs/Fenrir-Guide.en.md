@@ -1,6 +1,6 @@
-# Fenrir 0.1.312 · AI schematic design and PCB placement
+# Fenrir 0.1.313 · AI schematic design and PCB placement
 
-Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.312/Fenrir-Windows-x64.msi).
+Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.313/Fenrir-Windows-x64.msi).
 
 When reconnecting, Fenrir recognizes references reused after a deletion or an undone addition. If replay stops, check the event number and any displayed reference. Resolve actual duplicate references before reconnecting.
 
@@ -11,6 +11,20 @@ The personal server starts with the project manager. Projects containing both sc
 Open **Preferences → AI 연결 설정** (AI connection settings) to sign in and select a model and reasoning level for each service. ChatGPT uses the model list cached by Codex. If only the default is available, sign in and refresh the model list in Codex before reopening settings. DeepSeek uses OpenCode Go. Availability depends on the client and account.
 
 Choose the service in AI Design Chat and send your request. The chat shows the current task and elapsed time. Batch routing progress excludes the connection currently being processed. Placement progress includes skipped parts.
+
+## Design tasks
+
+Open **설계 관리** in AI Design Chat. Enter the goal on the first line and one stage per subsequent line. Edit or remove default stages to match your scope. Press Enter to send the draft. **단계 1/5** means stage one of five. Tool responses do not prove that edits were applied. Check and save both designs, then select **복구 사본 생성 후 단계 완료** to create a recovery copy and advance. The stage stays open if copying fails.
+
+After an interruption, reopen the same project and select **단계 → 현재 단계 이어서 작성**. The draft includes the last tool status and up to 16 recent routing request IDs per editor. It asks the AI to check live documents and server history first. Reattach any required image.
+
+Windows encrypts this record for your account. Save your design files separately. With no active plan, an ordinary request creates a temporary record that clears after a normal response. Starting a new chat or switching models preserves the plan. **복구 기록 지우기** removes the record without modifying the design.
+
+## Recover a saved design after a history mismatch
+
+Select **AI Design Chat → 설계 도우미 → 저장본으로 독립 복구 사본 만들기**. This works while synchronization is stopped. Open the project in the new `Fenrir-Recovery-…` folder in Explorer to start a fresh collaboration history. Original files and history remain in place. Check unsaved edits in the original windows before closing them.
+
+Recovery copies contain ordinary project files, including saved internal sheets, the PCB, design rules and supported project-local library assets. Keep system libraries and external dependencies separately. Share the same recovery copy with collaborators.
 
 ## Continue schematic design
 
