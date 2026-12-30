@@ -1,6 +1,8 @@
-# Fenrir 0.1.311 · AI 회로 설계와 PCB 배치
+# Fenrir 0.1.312 · AI 회로 설계와 PCB 배치
 
-설계를 저장하고 Fenrir와 개인 서버를 종료한 뒤 [Windows x64 MSI](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.311/Fenrir-Windows-x64.msi)를 설치하세요.
+설계를 저장하고 Fenrir와 개인 서버를 종료한 뒤 [Windows x64 MSI](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.312/Fenrir-Windows-x64.msi)를 설치하세요.
+
+재접속할 때 삭제하거나 추가를 취소한 부품의 번호를 새 부품에 다시 사용할 수 있습니다. 복원이 중단되면 이력 순번과 표시된 부품 번호를 확인하세요. 같은 번호의 부품이 실제로 두 개 있으면 번호를 정리한 뒤 다시 연결하세요.
 
 ## 시작과 AI 설정
 

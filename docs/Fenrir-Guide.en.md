@@ -1,6 +1,8 @@
-# Fenrir 0.1.311 · AI schematic design and PCB placement
+# Fenrir 0.1.312 · AI schematic design and PCB placement
 
-Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.311/Fenrir-Windows-x64.msi).
+Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.312/Fenrir-Windows-x64.msi).
+
+When reconnecting, Fenrir recognizes references reused after a deletion or an undone addition. If replay stops, check the event number and any displayed reference. Resolve actual duplicate references before reconnecting.
 
 ## Startup and AI settings
 
