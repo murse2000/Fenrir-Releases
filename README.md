@@ -10,13 +10,13 @@
 | --- | --- |
 | [![ECC83 증폭기 회로도 · ECC83 amplifier schematic](docs/images/ecc83-schematic.png)](docs/images/ecc83-schematic.png) | [![ECC83 부품 배치와 배선 · Routed ECC83 board](docs/images/ecc83-pcb.png)](docs/images/ecc83-pcb.png) |
 
-두 화면은 같은 [ECC83 데모](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.320/Fenrir-0.1.320-source.zip)를 연 실제 편집기입니다. 그림을 눌러 전원 커넥터 P3와 커패시터 C1이 PCB에서 어떻게 연결되는지 비교해 보세요.
+두 화면은 같은 [ECC83 데모](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.321/Fenrir-0.1.321-source.zip)를 연 실제 편집기입니다. 그림을 눌러 전원 커넥터 P3와 커패시터 C1이 PCB에서 어떻게 연결되는지 비교해 보세요.
 
-These editor captures show the same [ECC83 demo](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.320/Fenrir-0.1.320-source.zip). Open the images to trace the connection from power connector P3 to capacitor C1 across both views.
+These editor captures show the same [ECC83 demo](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.321/Fenrir-0.1.321-source.zip). Open the images to trace the connection from power connector P3 to capacitor C1 across both views.
 
-**[v0.1.320 변경 사항](https://github.com/murse2000/Fenrir-Releases/releases/tag/v0.1.320)** · 새 부품에 전원 심볼을 연결할 때 멈추던 문제를 수정했습니다. 보류된 요청을 편집기와 대조하고, 누락된 심볼은 제조사 핀 표로 생성할 수 있습니다. v0.1.319에서는 **도움말 → Fenrir 업데이트 확인 → 프로그램 → 업데이트**를 선택하세요.
+**[v0.1.321 변경 사항](https://github.com/murse2000/Fenrir-Releases/releases/tag/v0.1.321)** · AI에 긴 설계 요청을 보내거나 짧게 이어가기를 요청해도 용량 초과로 막히던 문제를 수정했습니다. 현재 요청과 편집 보호 조건을 먼저 담고 남은 공간에 최근 대화를 넣습니다. v0.1.320에서는 **도움말 → Fenrir 업데이트 확인 → 부분 업데이트**를 선택하세요.
 
-**[What’s new in v0.1.320](https://github.com/murse2000/Fenrir-Releases/releases/tag/v0.1.320)** · Fixed power symbol placement after adding a part. Fenrir checks deferred requests against the editor and can generate missing symbols from manufacturer pin tables. On v0.1.319, choose **Help → Check for Fenrir updates → Application → Update**.
+**[What’s new in v0.1.321](https://github.com/murse2000/Fenrir-Releases/releases/tag/v0.1.321)** · Fixed a size error that blocked long AI requests and short prompts to resume a design. Fenrir now fits recent conversation turns around the current request and editing restrictions. On v0.1.320, choose **Help → Check for Fenrir updates → Partial update**.
 
 ## Windows 설치 · Install on Windows x64
 
@@ -26,9 +26,9 @@ These editor captures show the same [ECC83 demo](https://github.com/murse2000/Fe
 | [Fenrir-Windows-x64.msi](https://github.com/murse2000/Fenrir-Releases/releases/latest/download/Fenrir-Windows-x64.msi)를 실행합니다. 현재 사용자 계정의 `%LOCALAPPDATA%\Fenrir CAD`에 설치됩니다. | Download [Fenrir-Windows-x64.msi](https://github.com/murse2000/Fenrir-Releases/releases/latest/download/Fenrir-Windows-x64.msi) and run it. The installer uses the current Windows account and installs to `%LOCALAPPDATA%\Fenrir CAD`. |
 | 시작 메뉴에서 **Fenrir**를 열고 설계 파일은 설치 폴더 밖에 보관합니다. Windows **설치된 앱**에서 제거할 수 있습니다. | Open **Fenrir** from the Start menu. Keep design files outside the installation folder. To uninstall, open **Installed apps** in Windows. |
 
-Windows MSI는 기본 회로도 프로젝트, 도면 양식, 심볼, 풋프린트, STEP 모델과 부품 수집기를 포함합니다. AI용 Codex 또는 OpenCode CLI는 별도로 준비합니다. 사내 서버는 별도 서버 ZIP과 [사내 연결 안내](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.320/Fenrir-0.1.320-source.zip)를 사용합니다.
+Windows MSI는 기본 회로도 프로젝트, 도면 양식, 심볼, 풋프린트, STEP 모델과 부품 수집기를 포함합니다. AI용 Codex 또는 OpenCode CLI는 별도로 준비합니다. 사내 서버는 별도 서버 ZIP과 [사내 연결 안내](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.321/Fenrir-0.1.321-source.zip)를 사용합니다.
 
-The installer includes project templates, drawing sheets, symbol libraries, footprints, STEP models, and the parts importer. Install the Codex or OpenCode CLI separately if you want to use its AI features. For a team deployment, use the separate server ZIP and [server guide](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.320/Fenrir-0.1.320-source.zip).
+The installer includes project templates, drawing sheets, symbol libraries, footprints, STEP models, and the parts importer. Install the Codex or OpenCode CLI separately if you want to use its AI features. For a team deployment, use the separate server ZIP and [server guide](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.321/Fenrir-0.1.321-source.zip).
 
 Windows에서 문서 폴더를 사용할 수 없으면 Fenrir는 해당 실행 동안 `%LOCALAPPDATA%\Fenrir\UserData\11.0`을 프로젝트와 라이브러리의 기본 위치로 사용합니다. 기존 파일은 이동하지 않습니다. 문서 폴더 권한이 복원된 뒤에는 이 위치에서 작업한 프로젝트를 직접 열 수 있습니다.
 
@@ -121,4 +121,4 @@ For subsequent releases, review the changes and remaining download size, then ch
 
 For the corresponding source and build scripts, download **Fenrir-&lt;version&gt;-source.zip** from the [release assets](https://github.com/murse2000/Fenrir-Releases/releases). GitHub’s automatically generated archives contain the release repository documentation only. The source archive includes KiCad license and attribution files under `kicad/` and the source for the AGPL-3.0 EasyEDA converter under `dependency-sources/`. The installation folder contains a `licenses` directory with attribution and license information for the bundled libraries.
 
-[v0.1.320 대응 소스 다운로드 / Download the source ZIP](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.320/Fenrir-0.1.320-source.zip)
+[v0.1.321 대응 소스 다운로드 / Download the source ZIP](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.321/Fenrir-0.1.321-source.zip)

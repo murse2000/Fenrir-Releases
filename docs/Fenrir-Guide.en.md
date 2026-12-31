@@ -1,6 +1,8 @@
-# Fenrir 0.1.320 · AI design chat, schematic and PCB review
+# Fenrir 0.1.321 · AI design chat, schematic and PCB review
 
-On v0.1.319, open **Help → Check for Fenrir updates** and select the **application** for a [partial update](#installation-and-updates). For a new installation or v0.1.317 and earlier, run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.320/Fenrir-Windows-x64.msi).
+On v0.1.320, choose **Help → Check for Fenrir updates → [Partial update](#installation-and-updates)**. For a new installation or v0.1.317 and earlier, run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.321/Fenrir-Windows-x64.msi).
+
+AI chat can send up to 128 KiB in total, including the request, design context, rules, skills and recent conversation. Fenrir reserves space for the current request and editing restrictions, then includes as many recent turns as fit. The size warning reports how many bytes the combined message exceeds the limit by.
 
 Fenrir is a Windows schematic and PCB editor built on KiCad 11. Open a circuit you drew and ask AI to inspect it, or compare PCB placement and routing candidates on a separate copy. This guide uses the English interface.
 

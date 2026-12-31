@@ -1,6 +1,8 @@
-# Fenrir 0.1.320 · AI 설계 대화와 회로도·PCB 검토
+# Fenrir 0.1.321 · AI 설계 대화와 회로도·PCB 검토
 
-v0.1.319에서는 **도움말 → Fenrir 업데이트 확인**에서 **프로그램**을 선택해 [부분 업데이트](#설치-및-업데이트)하세요. 처음 설치하거나 v0.1.317 이하를 쓰면 [Windows x64 MSI](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.320/Fenrir-Windows-x64.msi)를 사용하세요.
+v0.1.320에서는 **도움말 → Fenrir 업데이트 확인 → [부분 업데이트](#설치-및-업데이트)**를 선택하세요. 처음 설치하거나 v0.1.317 이하를 쓰면 [Windows x64 MSI](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.321/Fenrir-Windows-x64.msi)를 사용하세요.
+
+AI 대화는 요청, 설계 정보, 규칙과 스킬, 최근 문답을 합쳐 최대 128 KiB까지 전송합니다. 현재 요청과 편집 보호 조건을 먼저 담고, 이전 문답은 최근 것부터 들어가는 만큼만 보냅니다. 용량 초과 표시의 숫자는 전체 전송 한도를 넘긴 바이트 수입니다.
 
 Fenrir는 KiCad 11 기반의 Windows 회로도·PCB 편집기입니다. 직접 그린 회로를 그대로 열고 AI에 점검을 요청하거나, 독립 사본에서 PCB 배치·배선 후보를 비교할 수 있습니다. 이 안내서는 한국어 화면을 기준으로 합니다.
 
