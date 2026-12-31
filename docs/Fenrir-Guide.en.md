@@ -1,6 +1,6 @@
-# Fenrir 0.1.319 · AI design chat, schematic and PCB review
+# Fenrir 0.1.320 · AI design chat, schematic and PCB review
 
-On v0.1.318, open **Help → Check for Fenrir updates** and select the **application** for a [partial update](#installation-and-updates). For a new installation or v0.1.317 and earlier, run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.319/Fenrir-Windows-x64.msi).
+On v0.1.319, open **Help → Check for Fenrir updates** and select the **application** for a [partial update](#installation-and-updates). For a new installation or v0.1.317 and earlier, run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.320/Fenrir-Windows-x64.msi).
 
 Fenrir is a Windows schematic and PCB editor built on KiCad 11. Open a circuit you drew and ask AI to inspect it, or compare PCB placement and routing candidates on a separate copy. This guide uses the English interface.
 
@@ -102,7 +102,10 @@ Ask the AI to delete all ordinary wires on the current sheet and report how many
 
 ## Installation and updates
 
-Install an MSI with partial update support once. Then open **Help → Check for Fenrir updates**. Select the application, stock libraries or both in a single window. Fenrir downloads the changes. To resume an interrupted download, request the same update again.
+Install an MSI with partial update support once. Then open **Help → Check for Fenrir updates**. The dialog depends on the installed updater.
+
+- If **only one component changed**, the dialog shows the component and remaining download size. **Partial update** (부분 업데이트) downloads the changes and asks again before applying them. **Cancel** closes the dialog. For repair or rollback, press `Alt+Space` and select **파일 검사·복구 및 이전 버전 복원…**.
+- If **both components changed**, select the items you want and click **Update**. For example, select only the application to skip the stock library changes this time. To resume an interrupted download, request the same update again.
 
 - **Check and repair files** downloads missing or modified managed files for the installed version. Check the backup location for your edited files.
 - **Restore previous version** becomes available for a component after a successful partial update using the v0.1.319 or newer updater. Updating from v0.1.318 to this version does not create a restore point. Restoration needs network access to the signed files for that version.
@@ -160,7 +163,7 @@ Save your design, then press `Ctrl+K` in **AI design chat** to open **Design too
 
 ### Resume after a manual edit
 
-Your messages appear in bubbles on the right. AI replies and inspection results appear on the left. You can select and copy text across messages.
+Your messages appear in bubbles on the right. AI replies and inspection results appear on the left. Well-formed Markdown tables appear as tables. Select text across messages to copy it, or click a reference such as `R1` when the pointer turns into a hand to locate the part. With an active plan, the chat welcome screen shows recent work and the next step.
 
 Select symbols or pins in the schematic, right-click and open the AI handoff dialog. Select rows, assign a mode and confirm. Delegate completion of a component, limit work to wiring, reserve it for manual editing, protect it, request review only or mark it as unused. Unused pins are protected from AI wiring. This does not insert an NC flag.
 
@@ -168,11 +171,29 @@ Rules are saved per project on this computer. Open both editors before the next 
 
 Fenrir stops the active request on a manual edit and keeps applied changes. With review and manual edit protection enabled, a verified reroute that preserves terminal connections is protected and the current step's draft is updated. Review and send it yourself. For changed parts, changed connections or uncertain results, open **Review your changes · Resume design** and read the **Circuit handover report**.
 
+### Check interrupted requests in a personal project
+
+- Open **Deferred** to review the reasons. If a symbol or route may already have been added, Fenrir automatically compares available request records with objects in the editor. It clears only confirmed matches and does not resend the edits. Use **Recovery options** to reconnect or compare the editor with the previous review.
+- Hover over the AI status in the design workspace to check for missing executables and project access warnings. A protected path warning alone cannot confirm a block. If saving fails, check Protection history in Windows Security.
+- Under **Design tools → Change history and recovery**, create a **diagnostic ZIP** locally. It contains the version, file read status and counts of operations, failures and deferred items. It excludes project paths, design contents, conversations and error logs. Review it before sharing.
+
+### Add a symbol missing from the library
+
+1. Open both editors and give the AI the manufacturer, exact part number and package. It checks local libraries and FenrirParts first, then imports a single exact CAD match from JLC. If an existing symbol fails to place, check the files and pin-to-pad mapping first.
+2. If JLC has no matching CAD, the AI needs a verified direct HTTPS link to the manufacturer's PDF. `prepare_datasheet_symbol` uses the writable PCB editor's `document` and `user` with `source_url` and `page` to read a single-page pin table. The creation call adds `mpn`, `package`, `footprint_id` and `pins` to check the source against local pads. Supply 1–256 consecutively numbered pins starting at 1, each with its name, electrical type and source row. Scans, lettered pins and ambiguous tables remain deferred. Only a new FenrirParts symbol is created. Check package dimensions and the recommended land pattern separately.
+3. Request the exact power name, for example `power:VDD_AUDIO`. The AI checks `inspect_power_placement` before using `add_power_symbol`. Fenrir embeds a symbol with one global power input pin only if it can read the power library list and that name is missing. It preserves the library and rail names and never generates `PWR_FLAG`. If contact data is incomplete after history replay, Fenrir recalculates it once. Uncertain or mismatched contact nets block placement.
+
+### Review personal design experience
+
+Open **Handover · Design conditions → Design experience** to review observed part placement and routing failures. Two observations in separate tasks still require confirmation. Record evidence for confirmed failures and hardware tests. The AI receives only the category, assessment and summary of relevant entries marked as approved, hardware-verified or confirmed failures with sharing enabled. Test records and drawings stay local.
+
 ### Compare component changes and electrical conditions
 
 Fenrir checks the footprint file and the pads corresponding to the symbol pins. A missing 3D model alone no longer blocks schematic placement. If Fenrir flags the model, match it to the manufacturer's package drawing before checking mechanical clearances. Do not substitute a similarly named package with different dimensions.
 
-Under **Electrical checks · Quality → Impact of component change**, enter a reference designator and a new value to preview calculations without editing the original. Choose **Compare electrical conditions and SPICE results with the previous revision…**, select the previous `.kicad_pro`, and approve the run to compare the standalone `.cir` models in each project's `Checks.Simulations`. Update the models yourself when components change.
+Under **Electrical checks · Quality → Impact of component change**, enter a reference designator and a new value to preview calculations without editing the original. Choose **Compare electrical conditions and SPICE results with the previous revision…**, select the previous `.kicad_pro`, and approve the run to compare the standalone `.cir` models in each project's `Checks.Simulations`. Add `"Bindings":{"Rtop":"R1"}` to a simulation to use schematic R1's value for Rtop during the run. Only standalone R, C and L elements with a single positive numeric value are supported. The model file stays unchanged.
+
+In the condition editor under **Handover · Design conditions**, add a row such as `{"Name":"Debug output","Pins":{"U1.5":"UART1_TX","J1.3":"UART1_TX"}}` to `Checks.Requirements`. Under **Electrical checks · Quality**, run document, power sequence, firmware and SPICE verification to check actual nets, circular supply dependencies and missing drivers. Set both `NearPin` and `ReturnPin` for polarized parts in `Companions`. Block classifications and matching pin connections cannot establish actual startup or communication behavior.
 
 In `<project>.fenrir.json`, give each row in `Calculations` a `Source` and `Page`. Supply limits use `Rails` (V) and the `TolerancePct` (%) and `RippleMVPP` (mVpp) fields in `RailLimits`. Results with insufficient evidence remain **Unverified**. MOSFET losses and temperature also remain unverified when gate drive falls short of the guaranteed condition or exceeds the permitted range.
 
@@ -209,3 +230,16 @@ Under **Electrical checks · Quality → Verify prototype measurements…**, sel
 - **ScopeLab CH1** and **ScopeLab CH2** read only the displayed voltage samples from an already connected USB instrument. The default executable is `%LOCALAPPDATA%\ScopeLab\scopelab-mcp.exe`. For another installation, set `FENRIR_SCOPELAB_MCP` to the absolute path of the executable.
 
 Fenrir checks sample minima and maxima. Crossing either supplied limit flags a deviation. If a limit is missing and no deviation is detected, the range remains unverified. Summaries are stored by project path under `%APPDATA%\Fenrir\measurements`. Repeat measurements after design or requirements changes. **Report** writes `Fenrir-Measurement-*.html` to the project folder.
+
+### Move connected parts and review PCB risks
+
+1. Open **PCB Placement · Routing → Edit PCB region and compare routes…**, select a region and click **Recalculate**. Redder areas indicate higher estimated occupancy from straight tracks and unrouted connections across all layers. The map omits arcs, vias and pours. The placement comparison counts direct paths for priority signals that cross pads on other nets.
+2. **Ctrl+drag** inside a part to move it on a copy and reroute straight tracks ending at SMD or through-hole pad centers. For example, drag C1 by 1 mm. Locks, branches, differential pairs, connectivity failures or new DRC violations can prevent the move. Select a shortcut or a two-via removal candidate and click **Route on a copy** to check it.
+3. For a VDD load, set the schematic field `Load VDD` to a value such as `200 mA`. The quality report sums power-input loads along a single-source tree of straight tracks on one layer. Copper thickness enables cumulative voltage-drop estimates. Vias, arcs, pours, loops or missing load data prevent branch estimates.
+4. Review width, spacing, skew and return planes for nets in `Pairs`. For parts with calculated junction temperatures, Fenrir compares the bounding-box gap to parts in `Placement.Sensitive` against `Checks.ThermalGapMM`. Measure actual temperatures and signal quality on the board.
+
+### Check manufacturing files and plan prototype measurements
+
+- Set `FabricationProfile` in the project's `.fenrir.json` to `JLCPCB-2L-1oz` or `PCBWay-2L-1oz` to include slot checks. Leave `Checks.Fabricator` empty. Review BOM omissions, manufacturer part numbers, polarity, silkscreen overlap and probe access. Earlier matching quotes in `Offers` provide a price comparison only.
+- When you create a ZIP under **Manufacturing and output**, Fenrir compares Gerber and drill geometry against a fresh export from the original. A mismatch blocks the ZIP.
+- Under **Electrical checks · Quality → Verify prototype measurements…**, review the suggested check order from `Supplies`, voltage limits and the difference between the mean and the design value. Follow component specifications for the actual power-up sequence. **Report** marks a measurement on the schematic only when the current net, reference and pin identify one symbol unambiguously.
