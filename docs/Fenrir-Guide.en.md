@@ -1,10 +1,10 @@
-# Fenrir 0.1.318 · AI design chat, schematic and PCB review
+# Fenrir 0.1.319 · AI design chat, schematic and PCB review
 
-Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.318/Fenrir-Windows-x64.msi).
+On v0.1.318, open **Help → Check for Fenrir updates** and select the **application** for a [partial update](#installation-and-updates). For a new installation or v0.1.317 and earlier, run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.319/Fenrir-Windows-x64.msi).
 
 Fenrir is a Windows schematic and PCB editor built on KiCad 11. Open a circuit you drew and ask AI to inspect it, or compare PCB placement and routing candidates on a separate copy. This guide uses the English interface.
 
-Install the full MSI for this release. Future releases support [partial updates](#installation-and-updates).
+This release fixes a false wiring history mismatch caused by local labels without fields. Reopen your original schematic after updating. Keep the history database in place.
 
 When reconnecting, Fenrir recognizes references reused after a deletion or an undone addition. If replay stops, check the event number and any displayed reference. Resolve actual duplicate references before reconnecting.
 
@@ -46,7 +46,11 @@ When you save the schematic, Fenrir refreshes the sketch and index on an unmodif
 
 Open **Design stages** in AI Design Chat. Enter the goal on the first line and one stage per subsequent line. Edit or remove default stages to match your scope. Press Enter to send the draft. **Stage 1/5** means stage one of five. Tool responses do not prove that edits were applied. Check and save both designs, then select **Complete the steps after creating recovery copy** to create a recovery copy and advance. The stage stays open if copying fails.
 
-After an interruption, reopen the same project and select **Stage → Following the current step**. The draft includes the last tool status and up to 16 recent routing request IDs per editor. It asks the AI to check live documents and server history first. Reattach any required image.
+When you reconnect to the same schematic and PCB in a personal project, Fenrir restores the unfinished step in an empty composer. It preserves any draft you already typed. You can also use **Stage → Following the current step**. The draft includes the last tool status and up to 16 recent routing request IDs per editor. Reattach any required image and review the draft before sending.
+
+Open **Deferred** to see blocked operations and the checks needed to resume. The assistant can continue independent work and review the current design and edit history before retrying. Check datasheet references, pin assignments, voltage, current and footprint before approving a substitute. Comparing parts does not authorize replacement.
+
+The schematic, placement, routing and verification bars show the last measured results. Open **Check issues** and double-click a finding with location data to jump to it. During a request or while the design has unsaved edits, this button opens the current editor markers.
 
 Windows encrypts this record for your account. Save your design files separately. With no active plan, an ordinary request creates a temporary record that clears after a normal response. Starting a new chat or switching models preserves the plan. **Clear Recovery History** removes the record without modifying the design.
 
@@ -82,6 +86,8 @@ Under **Autonomous design**, choose **Create an optimized copy as a backup** to 
 
 ## Recover a saved design after a history mismatch
 
+When synchronization stops in a personal project, choose **Recover from saved files** in the project workspace and verify the path. Fenrir opens a separate copy with a new identity. If both editors are not ready, open collaboration management and start the schematic and PCB session. Copies made in Explorer or extracted from older archives can still share the original document identity.
+
 Select **Design tools → Change History and Recovery → Create a stand-alone recovery copy as a backup**. This works while synchronization is stopped. Open the project in the new `Fenrir-Recovery-…` folder in Explorer to start a fresh collaboration history. Original files and history remain in place. Check unsaved edits in the original windows before closing them.
 
 Recovery copies contain ordinary project files, including saved internal sheets, the PCB, design rules and supported project-local library assets. Keep system libraries and external dependencies separately. Share the same recovery copy with collaborators.
@@ -96,9 +102,12 @@ Ask the AI to delete all ordinary wires on the current sheet and report how many
 
 ## Installation and updates
 
-Install an MSI with partial update support once. Then open **Help → Check for Fenrir updates**. Fenrir offers the application and stock libraries separately when they change. Choose **Yes** to include a group, **No** to defer it or **Cancel** to stop the entire request. To resume an interrupted download, request the same update again. The remaining size excludes the file list already downloaded.
+Install an MSI with partial update support once. Then open **Help → Check for Fenrir updates**. Select the application, stock libraries or both in a single window. Fenrir downloads the changes. To resume an interrupted download, request the same update again.
 
-Save your work and close Fenrir windows and any servers you started manually. Failed startup checks restore the previous files. If the PC loses power during replacement, follow the recovery prompt at the next launch. User projects, preferences and collected FenrirParts are separate from the stock libraries. Back up manual edits to stock files in the installation directory. A hash mismatch stops partial replacement, and choosing the full MSI can replace those files.
+- **Check and repair files** downloads missing or modified managed files for the installed version. Check the backup location for your edited files.
+- **Restore previous version** becomes available for a component after a successful partial update using the v0.1.319 or newer updater. Updating from v0.1.318 to this version does not create a restore point. Restoration needs network access to the signed files for that version.
+
+Save your work and close Fenrir windows and any servers you started manually. Failed startup checks restore the previous files. If the PC loses power during replacement, follow the recovery prompt at the next launch. User projects, preferences and collected FenrirParts are separate from the stock libraries. If the updater cannot read the installed inventory, back up manual edits to stock files before using the full MSI.
 
 Check **About Fenrir** for the current application version. Windows Installed Apps may show the last MSI version. Teams should back up collaboration history and settings, then upgrade the central server, bridges and editors together.
 
@@ -108,7 +117,11 @@ Select footprints in the PCB editor. In AI Design Chat, choose **Design tools �
 
 Adjust positions while paused. Send **PCB Automatic Placement Continues** to continue with the remaining footprints. Fenrir skips footprints whose coordinates have changed. To pause after each move again, ask the assistant to resume one footprint at a time.
 
-During continuous placement, press Esc on the PCB canvas during a move preview and wait for confirmation before editing. Completed moves remain in place. Restarting the server or starting a new batch clears the pending queue. Existing tracks stay in place, so check connectivity and run DRC after placement.
+During continuous placement, press Esc on the PCB canvas during a move preview and wait for confirmation before editing. Completed moves remain in place. After a server restart, the same user can request the remaining moves on the same document. A new batch replaces the queue. Existing tracks stay in place, so check connectivity and run DRC after placement.
+
+Resume personal placement using the same Windows account and Fenrir profile. Windows protects the placement identifier in `collaboration/placement-id.bin` under the settings directory. Resetting that directory breaks the link to the earlier queue.
+
+If routing stalls, Fenrir tries other positions for eligible unrouted parts on an independent copy. Review the segments flagged by DRC first. The voltage drop estimate assumes the same current through the first branch on one layer. Verify the narrowest segments and return vias against the actual load and layer stack.
 
 ## Check the installation
 
@@ -117,7 +130,7 @@ In the schematic or PCB editor, press **Ctrl+Shift+J** or click **Find component
 | Status | What to do |
 | --- | --- |
 | Missing default link (기본 연결 없음) or broken installation path (이전 설치 경로 끊김) | Click **Restore default connection**. Fenrir backs up existing tables before repairing eligible links and keeps your custom entries. |
-| Missing files (파일 누락) | Run the MSI for the same version to repair or reinstall the missing files. Repairing a link cannot replace a missing file. |
+| Missing files (파일 누락) | Select stock libraries in the updater and choose **Check and repair files**. If the version is unavailable, use the matching MSI. |
 | Path error (경로 오류) or custom path (사용자 지정 경로) | Check the displayed KICAD11 environment variable and path settings. Fenrir leaves custom paths unchanged. |
 | Duplicate nickname (기존 별칭 중복) or unreadable table (등록표를 읽을 수 없음) | Review the affected entry in the symbol or footprint library manager. Automatic repair leaves it unchanged. |
 
@@ -153,7 +166,7 @@ Select symbols or pins in the schematic, right-click and open the AI handoff dia
 
 Rules are saved per project on this computer. Open both editors before the next personal AI request. Handoff enables review automatically. Existing locks and manual protections take priority. Specify both terminals for wiring. If a component was replaced, reassign its rule. To clear stale rules for deleted parts, reset the project's handoff settings.
 
-When Fenrir detects a manual edit during an AI task, it stops further changes and keeps the edits already applied. Open **Review your changes · Resume design** and read the **Circuit handover report**. It separates rerouting that preserves pin connections from changes in connectivity. Check uncertain connections and remaining work before choosing **Resume design** to replan.
+Fenrir stops the active request on a manual edit and keeps applied changes. With review and manual edit protection enabled, a verified reroute that preserves terminal connections is protected and the current step's draft is updated. Review and send it yourself. For changed parts, changed connections or uncertain results, open **Review your changes · Resume design** and read the **Circuit handover report**.
 
 ### Compare component changes and electrical conditions
 
