@@ -10,13 +10,13 @@
 | --- | --- |
 | [![ECC83 증폭기 회로도 · ECC83 amplifier schematic](docs/images/ecc83-schematic.png)](docs/images/ecc83-schematic.png) | [![ECC83 부품 배치와 배선 · Routed ECC83 board](docs/images/ecc83-pcb.png)](docs/images/ecc83-pcb.png) |
 
-두 화면은 같은 **ECC83 데모** (`kicad/demos/ecc83/`)를 연 실제 편집기입니다. 그림을 눌러 전원 커넥터 P3와 커패시터 C1이 PCB에서 어떻게 연결되는지 비교해 보세요.
+두 화면은 같은 [ECC83 데모](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.318/Fenrir-0.1.318-source.zip)를 연 실제 편집기입니다. 그림을 눌러 전원 커넥터 P3와 커패시터 C1이 PCB에서 어떻게 연결되는지 비교해 보세요.
 
-These editor captures show the same **ECC83 demo** (`kicad/demos/ecc83/`). Open the images to trace the connection from power connector P3 to capacitor C1 across both views.
+These editor captures show the same [ECC83 demo](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.318/Fenrir-0.1.318-source.zip). Open the images to trace the connection from power connector P3 to capacitor C1 across both views.
 
-**[v0.1.317 변경 사항](https://github.com/murse2000/Fenrir-Releases/releases/tag/v0.1.317)** · 한곳에서 설계 도구를 검색하고, 직접 수정한 배선을 검토한 뒤 설계를 이어갈 수 있습니다. 품질 대시보드에서 미확인 항목을 찾아 선택한 수정만 독립 사본에서 비교하세요.
+**[v0.1.318 변경 사항](https://github.com/murse2000/Fenrir-Releases/releases/tag/v0.1.318)** · 이번에는 전체 MSI를 설치하세요. 다음 버전부터 프로그램과 기본 라이브러리를 따로 업데이트할 수 있습니다. 부품과 핀을 선택해 AI에 맡길 작업을 지정하고 직접 수정한 배선을 검토하세요.
 
-**[What’s new in v0.1.317](https://github.com/murse2000/Fenrir-Releases/releases/tag/v0.1.317)** · Search Design tools, review your manual routing changes and resume a design. Find unverified items on the quality dashboard and compare selected fixes on a separate copy.
+**[What’s new in v0.1.318](https://github.com/murse2000/Fenrir-Releases/releases/tag/v0.1.318)** · Install the full MSI this time. Future releases can update the application and stock libraries independently. Assign AI work by component or pin and review manual wiring edits.
 
 ## Windows 설치 · Install on Windows x64
 
@@ -26,9 +26,9 @@ These editor captures show the same **ECC83 demo** (`kicad/demos/ecc83/`). Open 
 | [Fenrir-Windows-x64.msi](https://github.com/murse2000/Fenrir-Releases/releases/latest/download/Fenrir-Windows-x64.msi)를 실행합니다. 현재 사용자 계정의 `%LOCALAPPDATA%\Fenrir CAD`에 설치됩니다. | Download [Fenrir-Windows-x64.msi](https://github.com/murse2000/Fenrir-Releases/releases/latest/download/Fenrir-Windows-x64.msi) and run it. The installer uses the current Windows account and installs to `%LOCALAPPDATA%\Fenrir CAD`. |
 | 시작 메뉴에서 **Fenrir**를 열고 설계 파일은 설치 폴더 밖에 보관합니다. Windows **설치된 앱**에서 제거할 수 있습니다. | Open **Fenrir** from the Start menu. Keep design files outside the installation folder. To uninstall, open **Installed apps** in Windows. |
 
-Windows MSI는 기본 회로도 프로젝트, 도면 양식, 심볼, 풋프린트, STEP 모델과 부품 수집기를 포함합니다. AI용 Codex 또는 OpenCode CLI는 별도로 준비합니다. 사내 서버는 별도 서버 ZIP과 **사내 연결 안내** (`server/README.md`)를 사용합니다.
+Windows MSI는 기본 회로도 프로젝트, 도면 양식, 심볼, 풋프린트, STEP 모델과 부품 수집기를 포함합니다. AI용 Codex 또는 OpenCode CLI는 별도로 준비합니다. 사내 서버는 별도 서버 ZIP과 [사내 연결 안내](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.318/Fenrir-0.1.318-source.zip)를 사용합니다.
 
-The installer includes project templates, drawing sheets, symbol libraries, footprints, STEP models, and the parts importer. Install the Codex or OpenCode CLI separately if you want to use its AI features. For a team deployment, use the separate server ZIP and **server guide** (`server/README.md`).
+The installer includes project templates, drawing sheets, symbol libraries, footprints, STEP models, and the parts importer. Install the Codex or OpenCode CLI separately if you want to use its AI features. For a team deployment, use the separate server ZIP and [server guide](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.318/Fenrir-0.1.318-source.zip).
 
 Windows에서 문서 폴더를 사용할 수 없으면 Fenrir는 해당 실행 동안 `%LOCALAPPDATA%\Fenrir\UserData\11.0`을 프로젝트와 라이브러리의 기본 위치로 사용합니다. 기존 파일은 이동하지 않습니다. 문서 폴더 권한이 복원된 뒤에는 이 위치에서 작업한 프로젝트를 직접 열 수 있습니다.
 
@@ -107,9 +107,13 @@ Earlier tests with existing logins, multiple editors and a local team server on 
 
 ## 업데이트 · Updates
 
-0.1.303부터 프로젝트 관리자 시작 시 하루 한 번 공개 릴리즈의 서명된 버전 정보를 확인합니다. 도움말 → Fenrir 업데이트 확인에서도 직접 확인할 수 있습니다. 변경 내역과 용량을 확인한 뒤 동의하면 MSI를 다운로드합니다. 버전 정보의 Ed25519 서명과 MSI의 파일 크기 및 SHA-256을 검사하고, 작업을 저장한 뒤 설치에 동의해야 Windows Installer가 시작됩니다. 자동 확인에 실패해도 편집기는 정상적으로 시작합니다. 업데이트 검사는 Windows Authenticode와 별개입니다.
+Fenrir는 시작할 때 하루에 한 번까지 새 버전을 확인합니다. **도움말 → Fenrir 업데이트 확인**에서 직접 확인할 수도 있습니다. 이전 버전은 부분 업데이트를 지원하는 전체 MSI를 한 번 설치해야 합니다.
 
-Starting with version 0.1.303, Fenrir checks for updates at startup at most once a day. You can also check from the Help menu. Review the release notes and approve the download. Fenrir asks again before installation. It verifies the Ed25519 signature on the update metadata and the size and SHA-256 digest of the MSI. These checks are separate from Windows Authenticode. If the automatic check fails, the editor still starts.
+이후에는 프로그램과 기본 라이브러리의 변경 내역, 남은 다운로드 용량을 확인하고 각각 선택할 수 있습니다. 중단된 다운로드는 같은 버전을 다시 요청하면 이어집니다. 적용 전에 작업을 저장하고 Fenrir 창과 직접 실행한 서버를 닫으세요. 업데이트 도구는 Ed25519로 서명된 목록 정보를 확인하고 파일마다 SHA-256을 대조합니다. 교체 또는 실행 확인에 실패하면 이전 파일을 복원합니다. 변경분을 사용할 수 없을 때는 전체 MSI를 사용할지 다시 묻습니다.
+
+Fenrir checks for updates at startup at most once a day. To check manually, use **Help → Check for Fenrir updates**. Older installations need one full MSI upgrade to enable partial updates.
+
+For subsequent releases, review the changes and remaining download size, then choose the application and stock libraries independently. Request the same update again to resume a partial download. Save your work and close Fenrir windows and any servers you started manually before applying changes. The updater authenticates the file list through Ed25519-signed metadata and checks each changed file against its SHA-256 digest. It restores the previous files if replacement or startup checks fail. If a partial update is unavailable, it asks before using the full MSI.
 
 ## 소스와 라이선스 · Source and licenses
 
@@ -117,4 +121,4 @@ Starting with version 0.1.303, Fenrir checks for updates at startup at most once
 
 For the corresponding source and build scripts, download **Fenrir-&lt;version&gt;-source.zip** from the [release assets](https://github.com/murse2000/Fenrir-Releases/releases). GitHub’s automatically generated archives contain the release repository documentation only. The source archive includes KiCad license and attribution files under `kicad/` and the source for the AGPL-3.0 EasyEDA converter under `dependency-sources/`. The installation folder contains a `licenses` directory with attribution and license information for the bundled libraries.
 
-[v0.1.317 대응 소스 다운로드 / Download the source ZIP](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.317/Fenrir-0.1.317-source.zip)
+[v0.1.318 대응 소스 다운로드 / Download the source ZIP](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.318/Fenrir-0.1.318-source.zip)

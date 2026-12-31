@@ -8,9 +8,9 @@
 | --- | --- |
 | [![ECC83 amplifier schematic with input P1 and power connector P3](docs/images/ecc83-schematic.png)](docs/images/ecc83-schematic.png) | [![Routed ECC83 board showing the tube footprint and connectors](docs/images/ecc83-pcb.png)](docs/images/ecc83-pcb.png) |
 
-These editor captures show the same **ECC83 demo** (`kicad/demos/ecc83/`). Open the images to trace the connection from power connector P3 to capacitor C1 across both views.
+These editor captures show the same [ECC83 demo](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.318/Fenrir-0.1.318-source.zip). Open the images to trace the connection from power connector P3 to capacitor C1 across both views.
 
-**[What’s new in v0.1.317](https://github.com/murse2000/Fenrir-Releases/releases/tag/v0.1.317)** · Search Design tools, review your manual routing changes and resume a design. Find unverified items on the quality dashboard and compare selected fixes on a separate copy.
+**[What’s new in v0.1.318](https://github.com/murse2000/Fenrir-Releases/releases/tag/v0.1.318)** · Install the full MSI this time. Future releases can update the application and stock libraries independently. Assign AI work by component or pin and review manual wiring edits.
 
 ## Install on Windows x64
 
@@ -18,7 +18,7 @@ These editor captures show the same **ECC83 demo** (`kicad/demos/ecc83/`). Open 
 2. Download [Fenrir-Windows-x64.msi](https://github.com/murse2000/Fenrir-Releases/releases/latest/download/Fenrir-Windows-x64.msi) and run it. The installer uses the current Windows account and installs to `%LOCALAPPDATA%\Fenrir CAD`.
 3. Open **Fenrir** from the Start menu. Keep design files outside the installation folder. To uninstall, open **Installed apps** in Windows.
 
-The installer includes project templates, drawing sheets, symbol libraries, footprints, STEP models, and the parts importer. Install the Codex or OpenCode CLI separately if you want to use its AI features. For a team deployment, use the separate server ZIP and **server guide** (`server/README.md`).
+The installer includes project templates, drawing sheets, symbol libraries, footprints, STEP models, and the parts importer. Install the Codex or OpenCode CLI separately if you want to use its AI features. For a team deployment, use the separate server ZIP and [server guide](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.318/Fenrir-0.1.318-source.zip).
 
 If the Windows Documents folder is unavailable, Fenrir uses `%LOCALAPPDATA%\Fenrir\UserData\11.0` for projects and libraries during that session. Existing files stay in place. After access returns, open projects created there directly.
 
@@ -70,10 +70,12 @@ Earlier tests with existing logins, multiple editors and a local team server on 
 
 ## Updates
 
-Starting with version 0.1.303, Fenrir checks for updates at startup at most once a day. You can also check from the Help menu. Review the release notes and approve the download. Fenrir asks again before installation. It verifies the Ed25519 signature on the update metadata and the size and SHA-256 digest of the MSI. These checks are separate from Windows Authenticode. If the automatic check fails, the editor still starts.
+Fenrir checks for updates at startup at most once a day. To check manually, use **Help → Check for Fenrir updates**. Older installations need one full MSI upgrade to enable partial updates.
+
+For subsequent releases, review the changes and remaining download size, then choose the application and stock libraries independently. Request the same update again to resume a partial download. Save your work and close Fenrir windows and any servers you started manually before applying changes. The updater authenticates the file list through Ed25519-signed metadata and checks each changed file against its SHA-256 digest. It restores the previous files if replacement or startup checks fail. If a partial update is unavailable, it asks before using the full MSI.
 
 ## Source and licenses
 
 For the corresponding source and build scripts, download **Fenrir-&lt;version&gt;-source.zip** from the [release assets](https://github.com/murse2000/Fenrir-Releases/releases). GitHub’s automatically generated archives contain the release repository documentation only. The source archive includes KiCad license and attribution files under `kicad/` and the source for the AGPL-3.0 EasyEDA converter under `dependency-sources/`. The installation folder contains a `licenses` directory with attribution and license information for the bundled libraries.
 
-[Download the v0.1.317 source ZIP](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.317/Fenrir-0.1.317-source.zip)
+[Download the v0.1.318 source ZIP](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.318/Fenrir-0.1.318-source.zip)

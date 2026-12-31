@@ -1,8 +1,10 @@
-# Fenrir 0.1.317 · AI design chat, schematic and PCB review
+# Fenrir 0.1.318 · AI design chat, schematic and PCB review
 
-Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.317/Fenrir-Windows-x64.msi).
+Save your designs, close Fenrir and the personal server, then run [the Windows x64 installer](https://github.com/murse2000/Fenrir-Releases/releases/download/v0.1.318/Fenrir-Windows-x64.msi).
 
 Fenrir is a Windows schematic and PCB editor built on KiCad 11. Open a circuit you drew and ask AI to inspect it, or compare PCB placement and routing candidates on a separate copy. This guide uses the English interface.
+
+Install the full MSI for this release. Future releases support [partial updates](#installation-and-updates).
 
 When reconnecting, Fenrir recognizes references reused after a deletion or an undone addition. If replay stops, check the event number and any displayed reference. Resolve actual duplicate references before reconnecting.
 
@@ -52,7 +54,7 @@ Windows encrypts this record for your account. Save your design files separately
 
 Save the schematic and PCB and describe the remaining work in AI Design Chat. The assistant is instructed to inspect the current design even with no chat history. For example, ask it to preserve existing USB wiring and review unconnected supply pins.
 
-In a personal project, synchronization can record a rerouted wire and local labels moved with it as one edit when the path retains an original segment ID and both endpoints. Review disconnected or ambiguous paths manually. Team projects keep strict history matching.
+In a personal project, synchronization can record a rerouted wire and local labels moved with it as one edit when the path retains an original segment ID and both endpoints. This release can also recognize a completely redrawn path on one sheet when both terminals match and there is only one possible path. Check branches, crossings, labels and open ends manually. Team projects keep strict history matching.
 
 ## Review and undo AI edits
 
@@ -94,7 +96,11 @@ Ask the AI to delete all ordinary wires on the current sheet and report how many
 
 ## Installation and updates
 
-Stop personal servers started by older versions manually. Teams should back up collaboration history and settings, then upgrade the central server, bridges and editors together. The new progress window appears when this version's updater runs a subsequent update.
+Install an MSI with partial update support once. Then open **Help → Check for Fenrir updates**. Fenrir offers the application and stock libraries separately when they change. Choose **Yes** to include a group, **No** to defer it or **Cancel** to stop the entire request. To resume an interrupted download, request the same update again. The remaining size excludes the file list already downloaded.
+
+Save your work and close Fenrir windows and any servers you started manually. Failed startup checks restore the previous files. If the PC loses power during replacement, follow the recovery prompt at the next launch. User projects, preferences and collected FenrirParts are separate from the stock libraries. Back up manual edits to stock files in the installation directory. A hash mismatch stops partial replacement, and choosing the full MSI can replace those files.
+
+Check **About Fenrir** for the current application version. Windows Installed Apps may show the last MSI version. Teams should back up collaboration history and settings, then upgrade the central server, bridges and editors together.
 
 ## Interactive PCB placement
 
@@ -134,3 +140,59 @@ In a collaboration session, try one of these requests.
 - “Repair the default library links.”
 
 Read-only participants can run checks only. To restore a backup, choose the snapshot yourself in Library Manager.
+
+## Using the new design tools
+
+Save your design, then press `Ctrl+K` in **AI design chat** to open **Design tools**.
+
+### Resume after a manual edit
+
+Your messages appear in bubbles on the right. AI replies and inspection results appear on the left. You can select and copy text across messages.
+
+Select symbols or pins in the schematic, right-click and open the AI handoff dialog. Select rows, assign a mode and confirm. Delegate completion of a component, limit work to wiring, reserve it for manual editing, protect it, request review only or mark it as unused. Unused pins are protected from AI wiring. This does not insert an NC flag.
+
+Rules are saved per project on this computer. Open both editors before the next personal AI request. Handoff enables review automatically. Existing locks and manual protections take priority. Specify both terminals for wiring. If a component was replaced, reassign its rule. To clear stale rules for deleted parts, reset the project's handoff settings.
+
+When Fenrir detects a manual edit during an AI task, it stops further changes and keeps the edits already applied. Open **Review your changes · Resume design** and read the **Circuit handover report**. It separates rerouting that preserves pin connections from changes in connectivity. Check uncertain connections and remaining work before choosing **Resume design** to replan.
+
+### Compare component changes and electrical conditions
+
+Fenrir checks the footprint file and the pads corresponding to the symbol pins. A missing 3D model alone no longer blocks schematic placement. If Fenrir flags the model, match it to the manufacturer's package drawing before checking mechanical clearances. Do not substitute a similarly named package with different dimensions.
+
+Under **Electrical checks · Quality → Impact of component change**, enter a reference designator and a new value to preview calculations without editing the original. Choose **Compare electrical conditions and SPICE results with the previous revision…**, select the previous `.kicad_pro`, and approve the run to compare the standalone `.cir` models in each project's `Checks.Simulations`. Update the models yourself when components change.
+
+In `<project>.fenrir.json`, give each row in `Calculations` a `Source` and `Page`. Supply limits use `Rails` (V) and the `TolerancePct` (%) and `RippleMVPP` (mVpp) fields in `RailLimits`. Results with insufficient evidence remain **Unverified**. MOSFET losses and temperature also remain unverified when gate drive falls short of the guaranteed condition or exceeds the permitted range.
+
+| Calculation | Inputs and limits |
+|---|---|
+| `Dividers` · `LEDs` | Unloaded divider calculations prioritize schematic resistor values. For a single series path from the supply (`Rail`) through the resistor (`Ref`) and LED (`LEDRef`, A→K) to 0 V, check current and resistor loss using `TolerancePct` (%), `ForwardMinV` and `ForwardMaxV` (V), `MaxMA` (mA) and `RatingMW` (mW). |
+| `MOSFETs` | Enter the on-state gate-to-source range `GateMinV` and `GateMaxV`, the voltage at which RDS(on) is guaranteed (`RonGateV`), and the absolute limits `AbsoluteGateMinV` and `AbsoluteGateMaxV`. Use volts and preserve negative signs for P-channel drive. Once drive is verified, Fenrir estimates junction temperature from conduction and switching losses (W), `ThetaJA` (°C/W) and `AmbientC` (°C), then checks `MaxJunctionC` (°C). Check transient peaks and safe operating area separately. |
+
+### Work on a PCB region
+
+Options A, B and C represent alternative paths for the same connection. Select a row to highlight its path against the other options. During AI review you can inspect proposed movement and routing in the editor. Automatic routes are checked again at approval.
+
+Choose **PCB Placement · Routing → Edit PCB region and compare routes…**, drag over the region and click **Recalculate**. Compare length and estimated clearance (mm) and via count. Choose **Route on a copy**, **Align components** or **Align silkscreen labels**. Clearance and free area are estimates. New DRC violations or a failed connectivity check cancel the copy.
+
+**Align components** leaves locked or protected parts and parts on routed nets in place. To align both spacing and orientation, select a single row or column of front-side, two-terminal SMD resistors with the same package.
+
+### Repeated circuits
+
+Select the source components in the saved schematic and open the repeated circuit tool under schematic design. The source is channel 1. For example, enter `2,3` as the target channels, `GND` as the shared net and `25.4` as the X spacing. The new channels are offset by 25.4 mm and 50.8 mm on an independent copy. Enable PCB copying to include placement and internal signal tracks. Check shared nets and external connections separately.
+
+Open the generated copy for a comparison and per-channel BOMs. Selective updates apply only values and manufacturer part numbers to matching components and connections in a new copy. Keep the accompanying `.fenrir-channels.json` mapping file.
+
+### Design documentation and revisions
+
+**Manufacturing and output → Design documentation · HTML** collects the existing Fenrir cover sheet, functional blocks, power paths, pins, connectors, interfaces and design evidence in the project folder. The cover supplies the purpose when the design requirements omit it. **Design documentation · PDF** requires a local installation of Edge or Chrome. Keep previous `Fenrir-Design-*.html` files in the same folder for revision tracking. Changes to external datasheet or model contents alone do not trigger a refresh warning.
+
+### Verify a prototype
+
+After a revision, Fenrir keeps earlier measurements and prioritizes checks based on changes to connected parts, pins, routing and power conditions. Passing readings from an earlier design never certify the new one.
+
+Under **Electrical checks · Quality → Verify prototype measurements…**, select a net listed in `Rails` or `TestNets`. Check that suggested probe pads are accessible after assembly. Set the lower and upper limits, then record readings using either method below.
+
+- Select `V`, `A`, `Hz` or `Ω` and click **Record** for manual entry. **CSV…** accepts files under 8 MiB with exactly one column whose header matches the selected unit. For voltage, use a header such as `time,V`. Fenrir does not convert units.
+- **ScopeLab CH1** and **ScopeLab CH2** read only the displayed voltage samples from an already connected USB instrument. The default executable is `%LOCALAPPDATA%\ScopeLab\scopelab-mcp.exe`. For another installation, set `FENRIR_SCOPELAB_MCP` to the absolute path of the executable.
+
+Fenrir checks sample minima and maxima. Crossing either supplied limit flags a deviation. If a limit is missing and no deviation is detected, the range remains unverified. Summaries are stored by project path under `%APPDATA%\Fenrir\measurements`. Repeat measurements after design or requirements changes. **Report** writes `Fenrir-Measurement-*.html` to the project folder.
